@@ -1,5 +1,3 @@
-# Research data is kept out of the repository
-*.xlsx
-*.xls
-*.csv
+# MATLAB temp files
+*.asv
 *.mat

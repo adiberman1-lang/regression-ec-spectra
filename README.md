@@ -19,9 +19,8 @@ Eshtaol research area (Israel).
 
 ## How to run
 
-1. Put the two data files in the same folder as the scripts
-   (not included in this repository):
+1. Clone or download the repository. The data files are included:
    - `burn_green_combined.xlsx` (sheet `SG21_spectra`)
    - `eshtal_soil_analysis.xlsx` (sheet `pH & EC`)
-2. In MATLAB run `step2_loocv_models` (it calls step 1 itself).
+2. In MATLAB, set the repository folder as the current folder and run `step2_loocv_models` (it calls step 1 itself).
    Requires the Statistics and Machine Learning Toolbox (`ridge`, `lasso`).
