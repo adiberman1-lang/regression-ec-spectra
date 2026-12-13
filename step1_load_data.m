@@ -77,3 +77,28 @@ fprintf('N = %d samples, p = %d predictors (wavelengths %d-%d nm)\n', ...
 fprintf('EC range: %.0f - %.0f uS\n', min(Y), max(Y));
 disp(table(sampleID, group, site, depth, Y, ...
      'VariableNames', {'Sample','Group','Site','Depth','EC_uS'}));
+
+%% Show the link between X and Y: each spectrum (row of X) belongs to one EC value
+% Table: EC next to the reflectance at a few wavelengths
+showWl = [450 1000 1400 1900 2200 2400];
+[~, cols] = ismember(showWl, wl);
+[~, order] = sort(Y, 'descend');
+R_show = array2table(X(order, cols), 'VariableNames', ...
+         compose('R%d', showWl));
+disp([table(sampleID(order), Y(order), 'VariableNames', {'Sample','EC_uS'}), R_show]);
+
+% Plot: all 20 spectra, coloured by EC (light = low EC, dark = high EC)
+figure('Name', 'Spectra coloured by EC');  hold on;
+cmap = interp1([0 1/3 2/3 1], [132 185 243; 51 140 237; 27 100 190; 14 61 126]/255, ...
+               linspace(0, 1, 256));
+cIdx = round(1 + 255 * (Y - min(Y)) / (max(Y) - min(Y)));
+isBurn = strcmp(group, 'B');
+for i = 1:N
+    if isBurn(i), ls = '-'; else, ls = '--'; end
+    plot(wl, X(i, :), ls, 'Color', cmap(cIdx(i), :), 'LineWidth', 1.4);
+end
+colormap(cmap);  caxis([min(Y) max(Y)]);
+cb = colorbar;  cb.Label.String = 'EC (\muS)';
+xlabel('Wavelength (nm)');  ylabel('Reflectance');
+title('Each spectrum (row of X) coloured by its EC (Y)  -  solid = burnt, dashed = green');
+box on;  grid on;
