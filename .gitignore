@@ -1,0 +1,5 @@
+# Research data is kept out of the repository
+*.xlsx
+*.xls
+*.csv
+*.mat
