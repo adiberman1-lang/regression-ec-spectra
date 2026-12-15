@@ -4,10 +4,7 @@
 %% 0. Load the data (step 1 creates X, Y, wl, sampleID, group ...)
 step1_load_data;
 
-% Use every 10 nm (450, 460, ..., 2400) -> p = 196, the same X for all models
-keep = mod(wl - 450, 10) == 0;
-X  = X(:, keep);
-wl = wl(keep);
+% All wavelengths are used: p = 1951 predictors, N = 20 samples
 [N, p] = size(X);
 
 %% 1. Split data into training and testing sets: Leave-One-Out
