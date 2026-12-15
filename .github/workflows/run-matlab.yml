@@ -1,0 +1,44 @@
+name: Run MATLAB analysis
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "Script to run (without .m)"
+        required: false
+        default: "step2a_linear_LOO"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up MATLAB
+        uses: matlab-actions/setup-matlab@v2
+        with:
+          products: Statistics_and_Machine_Learning_Toolbox
+
+      - name: Run script and save output + figures
+        uses: matlab-actions/run-command@v2
+        with:
+          command: >
+            scriptName = '${{ github.event.inputs.script || 'step2a_linear_LOO' }}';
+            if ~exist('results', 'dir'), mkdir('results'); end;
+            diary(fullfile('results', [scriptName '_output.txt']));
+            run(scriptName);
+            diary off;
+            figs = findall(0, 'Type', 'figure');
+            for k = 1:numel(figs),
+              exportgraphics(figs(k), fullfile('results', sprintf('%s_figure_%d.png', scriptName, k)), 'Resolution', 150);
+            end
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: matlab-results
+          path: results/
