@@ -13,6 +13,8 @@ on:
 jobs:
   run:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -34,6 +36,14 @@ jobs:
             for k = 1:numel(figs),
               exportgraphics(figs(k), fullfile('results', sprintf('${{ github.event.inputs.script || 'step2a_linear_LOO' }}_figure_%d.png', k)), 'Resolution', 150);
             end
+
+      - name: Save results in the repository (results/ folder)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Update MATLAB results [skip ci]"
+          git push
 
       - name: Upload results
         if: always()
