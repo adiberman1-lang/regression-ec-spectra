@@ -26,14 +26,13 @@ jobs:
         uses: matlab-actions/run-command@v2
         with:
           command: >
-            scriptName = '${{ github.event.inputs.script || 'step2a_linear_LOO' }}';
             if ~exist('results', 'dir'), mkdir('results'); end;
-            diary(fullfile('results', [scriptName '_output.txt']));
-            run(scriptName);
+            diary(fullfile('results', '${{ github.event.inputs.script || 'step2a_linear_LOO' }}_output.txt'));
+            run('${{ github.event.inputs.script || 'step2a_linear_LOO' }}');
             diary off;
             figs = findall(0, 'Type', 'figure');
             for k = 1:numel(figs),
-              exportgraphics(figs(k), fullfile('results', sprintf('%s_figure_%d.png', scriptName, k)), 'Resolution', 150);
+              exportgraphics(figs(k), fullfile('results', sprintf('${{ github.event.inputs.script || 'step2a_linear_LOO' }}_figure_%d.png', k)), 'Resolution', 150);
             end
 
       - name: Upload results
