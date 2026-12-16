@@ -7,7 +7,7 @@
 
 %% 0. Load the data
 step1_load_data;
-lambda_values = logspace(-2, 2, 100);       % same range as the template
+lambda_values = logspace(-2, 4, 100);       % 0.01 - 10,000 (template: 0.01 - 100; extended because lambda hit the upper edge)
 nL = numel(lambda_values);
 
 ridgeOpts = {'Learner', 'leastsquares', 'Regularization', 'ridge', 'Solver', 'lbfgs'};
@@ -62,7 +62,7 @@ fprintf('\n===== B) Nested LOO (inner LOO) =====\n');
 fprintf('Test MSE: %.0f\n', mse_B);
 fprintf('Best lambda: median %.3g, range %.3g - %.3g\n', ...
         median(best_lambda_B), min(best_lambda_B), max(best_lambda_B));
-fprintf('Splits choosing the edge of the range (0.01 or 100): %d of %d\n', ...
+fprintf('Splits choosing the edge of the range: %d of %d\n', ...
         sum(best_lambda_B <= lambda_values(1) | best_lambda_B >= lambda_values(end)), N);
 fprintf('\nBaseline MSE (predict the mean): %.0f\n', MSE_base);
 
