@@ -29,6 +29,7 @@ jobs:
         with:
           command: >
             if ~exist('results', 'dir'), mkdir('results'); end;
+            outFile = fullfile('results', '${{ github.event.inputs.script || 'step2a_linear_LOO' }}_output.txt'); if exist(outFile, 'file'), delete(outFile); end;
             diary(fullfile('results', '${{ github.event.inputs.script || 'step2a_linear_LOO' }}_output.txt'));
             run('${{ github.event.inputs.script || 'step2a_linear_LOO' }}');
             diary off;
