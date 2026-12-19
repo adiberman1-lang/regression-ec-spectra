@@ -14,3 +14,7 @@ linear test MSE = 353,919, ridge test MSE = 132,328. Output: `run_report_output.
 | 07_rerun_linear_vs_ridge_measured_vs_predicted.png | Same code re-run on another machine: linear 183,690, ridge 132,260 (`run_rerun_output.txt`) |
 
 The `results/` folder is overwritten on every run; this folder is not.
+| 08_lasso_measured_vs_predicted.png | Lasso: measured vs predicted (test MSE 114,789) |
+| 09_lasso_coefficients_and_selection.png | Lasso coefficients (split 1) + how often each wavelength was selected (20 splits) |
+
+Lasso run: 19 Dec 2026, output `run_lasso_output.txt`. Lasso is deterministic given rng(123) (5-fold CV inside `lasso`).
