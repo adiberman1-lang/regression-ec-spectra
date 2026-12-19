@@ -101,3 +101,20 @@ subplot(2, 1, 2);
 plot(wl, beta_ridge_all(2:end, 1), 'LineWidth', 1.2);
 title(sprintf('Ridge coefficients, split 1 (lambda = %.3g)', best_lambda_all(1)));
 xlabel('Wavelength (nm)');  ylabel('\beta');  grid on;
+
+% Train vs test MSE: linear vs ridge (the gap between the bars = overfitting)
+figure('Name', 'Train vs Test MSE');
+mse_bars = [mean(MSE_train), MSE_linear; mean(MSE_train_ridge), MSE_ridge];
+b = bar(mse_bars);
+b(1).FaceColor = [0.55 0.75 0.95];   b(2).FaceColor = [0.10 0.35 0.70];
+set(gca, 'XTickLabel', {'Linear', 'Ridge'});
+yline(MSE_base, '--k', sprintf('Baseline (mean) = %.0f', MSE_base), ...
+      'LabelHorizontalAlignment', 'left');
+for m = 1:2
+    text(b(1).XEndPoints(m), b(1).YEndPoints(m), sprintf('%.0f', mse_bars(m, 1)), ...
+         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+    text(b(2).XEndPoints(m), b(2).YEndPoints(m), sprintf('%.0f', mse_bars(m, 2)), ...
+         'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
+end
+legend('Train MSE (19 samples)', 'Test MSE (LOO)', 'Location', 'northeast');
+ylabel('MSE (\muS^2)');  title('Train vs. test error');  grid on;
