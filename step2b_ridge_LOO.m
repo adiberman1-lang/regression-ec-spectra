@@ -116,5 +116,5 @@ for m = 1:2
     text(b(2).XEndPoints(m), b(2).YEndPoints(m), sprintf('%.0f', mse_bars(m, 2)), ...
          'HorizontalAlignment', 'center', 'VerticalAlignment', 'bottom');
 end
-legend('Train MSE (19 samples)', 'Test MSE (LOO)', 'Location', 'northeast');
+legend('Train MSE', 'Test MSE (LOO)', 'Location', 'northeast');
 ylabel('MSE (\muS^2)');  title('Train vs. test error');  grid on;
