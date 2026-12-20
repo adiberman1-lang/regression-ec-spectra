@@ -18,3 +18,7 @@ The `results/` folder is overwritten on every run; this folder is not.
 | 09_lasso_coefficients_and_selection.png | Lasso coefficients (split 1) + how often each wavelength was selected (20 splits) |
 
 Lasso run: 19 Dec 2026, output `run_lasso_output.txt`. Lasso is deterministic given rng(123) (5-fold CV inside `lasso`).
+| 10_enet_measured_vs_predicted.png | Elastic Net (alpha 0.5): measured vs predicted (test MSE 126,796) |
+| 11_enet_coefficients_and_selection.png | Elastic Net coefficients (split 1) + how often each wavelength was selected |
+
+Elastic Net run: 19-20 Dec 2026 (5.5 h), output `run_enet_output.txt`. 3,947 "Reached maximum number of iterations" warnings, mostly at small lambda.
