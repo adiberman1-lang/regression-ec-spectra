@@ -30,16 +30,24 @@ fprintf('Full population: %d rows, %d burnt, %d unburnt\n', ...
 % היה מקבל דיוק של 99%. לכן לוקחים את כל השרופות ובוחרים באקראי לא-שרופות ביחס 1:3.
 burntRows = find(y_all == 1);
 
-% נקודה שסומנה שרופה בשנה אחת מופיעה לפעמים גם בשנה השנייה כלא-שרופה
-% (אותו מקום, לפני השריפה או אחריה). את השורות האלה לא בוחרים כלא-שרופות,
-% כדי שאותו מקום לא יופיע עם שתי תוויות שונות.
-burntPoints  = unique(T.POINTID(burntRows));
-unburntRows  = find(y_all == 0 & ~ismember(T.POINTID, burntPoints));
+% נקודה שסומנה שרופה בשנה אחת מופיעה לפעמים גם בשנה השנייה כלא-שרופה.
+% אלה נקודות ההשוואה הטובות ביותר: אותו מקום, אותה קרקע ואותו אקלים,
+% וההבדל ביניהן הוא כמעט רק השריפה. לכן כל השורות הלא-שרופות שלהן נכנסות:
+%   לא-שרופה ב-2015 ושרופה ב-2018 (14 נקודות): הדגימה נלקחה לפני השריפה.
+%   שרופה ב-2015 ולא-שרופה ב-2018 (11 נקודות): הדגימה נלקחה אחרי השריפה,
+%   והסוקר כבר לא סימן שריפה. נכנסות כלא-שרופות, אבל התווית פחות בטוחה (ראו דיון).
+burntPoints = unique(T.POINTID(burntRows));
+pairRows    = find(y_all == 0 &  ismember(T.POINTID, burntPoints));   % השורות הלא-שרופות של נקודות שרופות
+otherRows   = find(y_all == 0 & ~ismember(T.POINTID, burntPoints));   % כל שאר הלא-שרופות
 
+% יחס 1:3: סך הכול 3 לא-שרופות לכל שרופה. שורות הזוגות נספרות בתוכן,
+% והשאר מוגרלות מתוך הלא-שרופות האחרות
 ratio  = 3;
-nPick  = ratio * numel(burntRows);
-pick   = unburntRows(randperm(numel(unburntRows), nPick));
-sel    = [burntRows; pick];
+nPick  = ratio * numel(burntRows) - numel(pairRows);
+pick   = otherRows(randperm(numel(otherRows), nPick));
+sel    = [burntRows; pairRows; pick];
+fprintf('Unburnt rows: %d from burnt points (same place, other year) + %d random\n', ...
+        numel(pairRows), nPick);
 
 % טבלת העבודה: רק השורות שנבחרו
 D = T(sel, :);
@@ -53,7 +61,10 @@ fprintf('Balanced dataset: %d rows (%d burnt, %d unburnt)\n', ...
 % תהיה באימון והשנייה בבדיקה, המודל "יכיר" את המקום מראש והבדיקה תהיה אופטימית.
 % לכן מפצלים לפי נקודה ולא לפי שורה: כל השורות של נקודה נכנסות לאותו צד.
 [G, pointID] = findgroups(D.POINTID);        % מספר קבוצה לכל שורה, קבוצה = נקודה
-yPoint = splitapply(@max, y, G);             % תווית לכל נקודה (שרופה אם שורה אחת שלה שרופה)
+% תווית לכל נקודה: שרופה אם לפחות שורה אחת שלה שרופה (max של 0 ו-1).
+% משמשת רק כדי שהחלוקה המרובדת תפזר את הנקודות השרופות בין שני הצדדים.
+% התווית של כל שורה (y) לא משתנה.
+yPoint = splitapply(@max, y, G);
 
 % cvpartition עם וקטור תוויות מבצע חלוקה מרובדת (stratified):
 % היחס בין שרופות ללא-שרופות נשמר גם באימון וגם בבדיקה
