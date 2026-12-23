@@ -1,0 +1,18 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 91 rows (23 burnt, 68 unburnt)
+Test:  37 rows (9 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    P_mg_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________    ___________
+
+      0          0             0              0               20              0              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    P_mg_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________    ___________
+
+    unburnt     5.94       5.4         14.195           27.6             2              2.3           1.55           113.9   
+    burnt      5.025       4.4          7.085          48.15             1              2.6            8.2            70.7   
+
