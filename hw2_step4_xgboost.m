@@ -26,7 +26,7 @@ Xtest_py  = py.numpy.array(Xtest);
 %% 3. הגדרת המודל
 % py.importlib.import_module טוען את הספרייה xgboost לתוך MATLAB.
 xgb = py.importlib.import_module('xgboost');
-fprintf('xgboost version: %s\n', string(xgb.('__version__')));
+fprintf('xgboost version: %s\n', string(py.getattr(xgb, '__version__')));
 
 % XGBClassifier עם פרמטרים. שלושה תיקונים לעומת קוד ההתחלה שבמטלה:
 % 1. שמות הפרמטרים באותיות קטנות (max_depth ולא Max_depth). ב-Python יש הבדל
