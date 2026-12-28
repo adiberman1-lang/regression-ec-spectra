@@ -43,15 +43,30 @@ report = table(prec', rec', f1', support', ...
     'VariableNames', {'Precision', 'Recall', 'F1', 'Support'}, ...
     'RowNames', {'unburnt (0)', 'burnt (1)'});
 
-% balanced accuracy: ממוצע ה-recall של שתי הקבוצות. בניגוד לדיוק הרגיל,
-% הוא לא "מתגמל" מודל שמנחש תמיד את הקבוצה הגדולה (כאן יש פי 3 לא-שרופות)
+% balanced accuracy: ממוצע ה-recall של שתי הקבוצות.
+% rec הוא וקטור של שני מספרים: [recall של הלא-שרופות, recall של השרופות],
+% ו-mean מחשב את הממוצע שלהם.
+% למה צריך את המדד הזה: בבדיקה יש 28 לא-שרופות ורק 10 שרופות. מודל שעונה תמיד
+% "לא שרוף" מקבל דיוק רגיל של 0.737, בלי למצוא אף שרופה. ב-balanced accuracy
+% אותו מודל מקבל (1 + 0)/2 = 0.5, כמו ניחוש אקראי. כלומר, כל מודל שלא למד כלום
+% מקבל 0.5, ורק מודל שמזהה טוב את שתי הקבוצות מתקרב ל-1.
 balAccAda = mean(rec);
 
+% הדפסת התוצאות לחלון הפקודות (ולקובץ הפלט בגיטהאב):
+% \n יורד שורה. %.3f מדפיס מספר עם 3 ספרות אחרי הנקודה.
 fprintf('\n--- AdaBoost (test set) ---\n');
 fprintf('Accuracy: %.3f | Balanced accuracy: %.3f\n', accAda, balAccAda);
+
+% מטריצת הבלבול C היא מערך 2x2 של מספרים. array2table הופך אותה לטבלה
+% עם שמות לשורות ולעמודות, כדי שיהיה ברור מה כל מספר:
+% שורות = התווית האמיתית (true), עמודות = מה שהמודל ניחש (pred).
+% למשל המספר בשורה true_burnt ובעמודה pred_unburnt הוא מספר השרופות שהמודל פספס.
 disp('Confusion matrix (rows = true, columns = predicted; order: unburnt, burnt):');
 disp(array2table(C, 'VariableNames', {'pred_unburnt', 'pred_burnt'}, ...
                     'RowNames', {'true_unburnt', 'true_burnt'}));
+
+% דוח הסיווג (הטבלה report שנבנתה למעלה): שורה לכל קבוצה,
+% עם precision, recall, F1, ו-Support (כמה דגימות יש באמת בקבוצה הזו בבדיקה)
 disp('Classification report:');
 disp(report);
 
