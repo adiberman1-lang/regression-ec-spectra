@@ -1,0 +1,36 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Unburnt rows: 25 from burnt points (same place, other year) + 71 random
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 90 rows (22 burnt, 68 unburnt)
+Test:  38 rows (10 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________
+
+      0          0             0              0               21              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________
+
+    unburnt     5.49       4.85        11.655          32.15             1              2.3           92.3    
+    burnt      5.025        4.4         7.085          48.15             1              2.6           70.7    
+
+
+--- Gradient Boosting / LogitBoost (test set) ---
+Accuracy: 0.658 | Balanced accuracy: 0.543
+Confusion matrix (rows = true, columns = predicted; order: unburnt, burnt):
+                    pred_unburnt    pred_burnt
+                    ____________    __________
+
+    true_unburnt         22             6     
+    true_burnt            7             3     
+
+Classification report:
+                   Precision    Recall       F1       Support
+                   _________    _______    _______    _______
+
+    unburnt (0)     0.75862     0.78571    0.77193      28   
+    burnt (1)       0.33333         0.3    0.31579      10   
+
