@@ -12,7 +12,13 @@ t = templateTree('MaxNumSplits', 5, 'Surrogate', 'on');
 % 'LogitBoost' הוא Gradient Boosting לסיווג של שתי קבוצות.
 % במקום לשנות משקלים לפי "נכון/לא נכון" (כמו AdaBoost), כל עץ חדש לומד את השארית:
 % כמה ההסתברות שהמודל נותן עדיין רחוקה מהתווית האמיתית, לפי פונקציית log-loss.
-% 'LSBoost' שמופיע במטלה מיועד לרגרסיה (Y רציף), ולכן לא מתאים לסיווג שלנו.
+% למה לא 'LSBoost' שמופיע גם הוא במטלה:
+% LSBoost (Least Squares Boosting) הוא בוסטינג לרגרסיה: הוא חוזה מספר רציף
+% (למשל ערך EC), ומקטין את ריבוע ההפרש בין החיזוי לערך האמיתי, כמו בעבודה 1.
+% אצלנו Y הוא קטגוריה (0 = לא שרוף, 1 = שרוף), לא כמות. LSBoost היה מתייחס ל-0/1
+% כמספרים, ומחזיר ערכים כמו 0.37 או 1.2 שאינם תשובה של "שרוף/לא שרוף".
+% לכן ב-MATLAB הוא זמין רק ב-fitrensemble (רגרסיה) ולא ב-fitcensemble (סיווג).
+% LogitBoost לעומת זאת חוזה הסתברות (בין 0 ל-1) שהדגימה שרופה, ומחליט לפיה.
 % 'NumLearningCycles',100: 100 עצים, כמו ב-AdaBoost.
 GradModel = fitcensemble(Xtrain, Ytrain, 'Method', 'LogitBoost', ...
     'Learners', t, 'NumLearningCycles', 100, 'PredictorNames', featNames);
