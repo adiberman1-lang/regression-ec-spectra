@@ -1,0 +1,44 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Unburnt rows: 25 from burnt points (same place, other year) + 71 random
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 90 rows (22 burnt, 68 unburnt)
+Test:  38 rows (10 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________
+
+      0          0             0              0               21              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________
+
+    unburnt     5.49       4.85        11.655          32.15             1              2.3           92.3    
+    burnt      5.025        4.4         7.085          48.15             1              2.6           70.7    
+
+Python: /opt/hostedtoolcache/Python/3.11.18/x64/bin/python (version 3.11)
+xgboost version: 3.2.0
+
+--- XGBoost (test set) ---
+Accuracy: 0.605 | Balanced accuracy: 0.475
+Confusion matrix (rows = true, columns = predicted; order: unburnt, burnt):
+                    pred_unburnt    pred_burnt
+                    ____________    __________
+
+    true_unburnt         21             7     
+    true_burnt            8             2     
+
+Classification report:
+                   Precision    Recall      F1       Support
+                   _________    ______    _______    _______
+
+    unburnt (0)     0.72414      0.75     0.73684      28   
+    burnt (1)       0.22222       0.2     0.21053      10   
+
+Feature importance (XGBoost, gain-based, sums to 1):
+    EC_mS_per_m    CaCO3_g_per_kg    OC_g_per_kg    pH_CaCl2    K_mg_per_kg     pH_H2O     N_g_per_kg
+    ___________    ______________    ___________    ________    ___________    ________    __________
+
+      0.20185         0.20018          0.15967      0.14979       0.10469      0.093469     0.090346 
+
