@@ -28,7 +28,7 @@ jobs:
       - name: Install xgboost
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy xgboost
+          python -m pip install numpy scikit-learn xgboost
           python -c "import xgboost, numpy; print('xgboost', xgboost.__version__, 'numpy', numpy.__version__)"
           echo "PYTHON_EXE=$(which python)" >> "$GITHUB_ENV"
 
