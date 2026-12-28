@@ -14,9 +14,11 @@ rng(123);
 dataFile = 'LUCAS_burnt_classification.xlsx';
 T = readtable(dataFile, 'Sheet', 'data');
 
-% שמונת המשתנים הכימיים שישמשו כמנבאים (X). היחידות כתובות בשם העמודה
+% שבעת המשתנים הכימיים שישמשו כמנבאים (X). היחידות כתובות בשם העמודה.
+% הזרחן (P_mg_per_kg) הוצא: ב-2018 רוב ערכי P מתחת לסף הגילוי (62% מהלא-שרופות,
+% לעומת 19% ב-2015), ולכן P מבדיל בעיקר בין שנות הסקר ולא בין שרוף ללא-שרוף (ראו דיון).
 featNames = {'pH_H2O', 'pH_CaCl2', 'EC_mS_per_m', 'OC_g_per_kg', ...
-             'CaCO3_g_per_kg', 'N_g_per_kg', 'P_mg_per_kg', 'K_mg_per_kg'};
+             'CaCO3_g_per_kg', 'N_g_per_kg', 'K_mg_per_kg'};
 
 %% 2. המרת התוויות למספרים
 % בעמודה Group התווית כתובה כטקסט: 'burnt' או 'unburnt'.
