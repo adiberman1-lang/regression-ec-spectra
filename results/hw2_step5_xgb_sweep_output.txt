@@ -1,0 +1,84 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Unburnt rows: 25 from burnt points (same place, other year) + 71 random
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 90 rows (22 burnt, 68 unburnt)
+Test:  38 rows (10 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________
+
+      0          0             0              0               21              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________
+
+    unburnt     5.49       4.85        11.655          32.15             1              2.3           92.3    
+    burnt      5.025        4.4         7.085          48.15             1              2.6           70.7    
+
+
+--- XGBoost sweep: 120 models on the same train/test split ---
+Best 8 by test log-loss:
+    depth    learning_rate    n_trees    train_logloss    test_logloss    test_AUC    test_balAcc
+    _____    _____________    _______    _____________    ____________    ________    ___________
+
+      2          0.01           25          0.51473         0.56086       0.61071         0.5    
+      3          0.01           25          0.50271         0.56542       0.54643         0.5    
+      3          0.01           50          0.46829         0.56653       0.55714         0.5    
+      2          0.01           10          0.53734         0.56776        0.6375         0.5    
+      2          0.01           50          0.49088         0.56938       0.58214         0.5    
+      3          0.01           10          0.53283         0.57128       0.55893         0.5    
+      3           0.1           10          0.41724         0.57133       0.58036         0.5    
+      1          0.01           25          0.54259          0.5724       0.54286         0.5    
+
+Worst 5 by test log-loss:
+    depth    learning_rate    n_trees    train_logloss    test_logloss    test_AUC    test_balAcc
+    _____    _____________    _______    _____________    ____________    ________    ___________
+
+      1            1            400        0.042013          1.8981       0.46429       0.47143  
+      2            1            400        0.025259           1.715       0.45357         0.575  
+      5            1            400        0.024945          1.6788       0.40536         0.525  
+      8            1            400        0.025434          1.6744       0.49643         0.525  
+      2            1            200        0.029351           1.651       0.47143       0.59286  
+
+Test AUC: min 0.405, median 0.525, max 0.637
+
+Median by depth:
+    depth    median_train_logloss    median_test_logloss    median_test_AUC
+    _____    ____________________    ___________________    _______________
+
+      1             0.38324                  0.648               0.5375    
+      2             0.18953                0.84242              0.55714    
+      3             0.12643                0.95991              0.50714    
+      5            0.098527                 1.0131              0.50804    
+      8            0.097374                0.99083              0.52321    
+
+
+Median by learning_rate:
+    learning_rate    median_train_logloss    median_test_logloss    median_test_AUC
+    _____________    ____________________    ___________________    _______________
+
+        0.01                0.46398                0.57859              0.54464    
+         0.1                0.23015                0.76595              0.52857    
+         0.3                 0.1044                 1.0353              0.52321    
+           1               0.040917                 1.5115              0.47857    
+
+
+Median by n_trees:
+    n_trees    median_train_logloss    median_test_logloss    median_test_AUC
+    _______    ____________________    ___________________    _______________
+
+       10             0.37647                 0.6026              0.54464    
+       25             0.27002                0.67755              0.54107    
+       50             0.18601                0.80771              0.51964    
+      100             0.11731                0.96101              0.51786    
+      200            0.071871                 1.1272              0.51429    
+      400             0.04736                 1.2873              0.49821    
+
+Part 4 settings (depth 3, rate 0.1, 100 trees):
+    depth    learning_rate    n_trees    train_logloss    test_logloss    test_AUC    test_balAcc
+    _____    _____________    _______    _____________    ____________    ________    ___________
+
+      3           0.1           100         0.13451         0.89632       0.50357        0.475   
+
