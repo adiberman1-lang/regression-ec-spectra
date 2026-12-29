@@ -47,9 +47,10 @@ R = array2table(rows, 'VariableNames', ...
 %% סיכום
 fprintf('\n--- XGBoost sweep: %d models on the same train/test split ---\n', height(R));
 disp('Best 8 by test log-loss:');
-disp(sortrows(R, 'test_logloss')(1:8, :));
+Rs = sortrows(R, 'test_logloss');
+disp(Rs(1:8, :));
 disp('Worst 5 by test log-loss:');
-disp(sortrows(R, 'test_logloss', 'descend')(1:5, :));
+disp(Rs(end:-1:end-4, :));
 fprintf('Test AUC: min %.3f, median %.3f, max %.3f\n', min(R.test_AUC), median(R.test_AUC), max(R.test_AUC));
 
 % השפעת כל פרמטר לבד: חציון על פני כל השילובים של שני האחרים
