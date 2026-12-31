@@ -1,0 +1,88 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Unburnt rows: 25 from burnt points (same place, other year) + 71 random
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 90 rows (22 burnt, 68 unburnt)
+Test:  38 rows (10 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________
+
+      0          0             0              0               21              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________
+
+    unburnt     5.49       4.85        11.655          32.15             1              2.3           92.3    
+    burnt      5.025        4.4         7.085          48.15             1              2.6           70.7    
+
+A_balanced_1to3 repeat  1: AUC tuned 0.636 | part-4 settings 0.621
+A_balanced_1to3 repeat  2: AUC tuned 0.579 | part-4 settings 0.530
+A_balanced_1to3 repeat  3: AUC tuned 0.555 | part-4 settings 0.443
+A_balanced_1to3 repeat  4: AUC tuned 0.566 | part-4 settings 0.542
+A_balanced_1to3 repeat  5: AUC tuned 0.532 | part-4 settings 0.544
+A_balanced_1to3 repeat  6: AUC tuned 0.561 | part-4 settings 0.598
+A_balanced_1to3 repeat  7: AUC tuned 0.616 | part-4 settings 0.562
+A_balanced_1to3 repeat  8: AUC tuned 0.511 | part-4 settings 0.513
+A_balanced_1to3 repeat  9: AUC tuned 0.580 | part-4 settings 0.529
+A_balanced_1to3 repeat 10: AUC tuned 0.507 | part-4 settings 0.479
+B_full_weighted repeat  1: AUC tuned 0.595 | part-4 settings 0.548
+B_full_weighted repeat  2: AUC tuned 0.618 | part-4 settings 0.523
+B_full_weighted repeat  3: AUC tuned 0.664 | part-4 settings 0.617
+B_full_weighted repeat  4: AUC tuned 0.627 | part-4 settings 0.564
+B_full_weighted repeat  5: AUC tuned 0.596 | part-4 settings 0.540
+B_full_weighted repeat  6: AUC tuned 0.637 | part-4 settings 0.612
+B_full_weighted repeat  7: AUC tuned 0.604 | part-4 settings 0.549
+B_full_weighted repeat  8: AUC tuned 0.584 | part-4 settings 0.550
+B_full_weighted repeat  9: AUC tuned 0.605 | part-4 settings 0.579
+B_full_weighted repeat 10: AUC tuned 0.593 | part-4 settings 0.563
+
+--- XGBoost, nested CV (outer grouped 5-fold x 10 repeats, inner grouped 3-fold) ---
+                                       AUC_mean    AUC_sd    PR_AUC_mean    PR_AUC_chance    BalAcc_mean
+                                       ________    ______    ___________    _____________    ___________
+
+    A_balanced_1to3 tuned               0.564      0.042        0.303            0.25           0.515   
+    A_balanced_1to3 part-4 settings     0.536      0.052        0.291            0.25           0.533   
+    B_full_weighted tuned               0.612      0.024        0.014           0.006           0.626   
+    B_full_weighted part-4 settings     0.564       0.03        0.021           0.006            0.57   
+
+PR_AUC_chance = share of burnt rows: a model with no skill gets about this PR-AUC.
+
+Settings chosen by the inner loop, A_balanced_1to3 (out of 50 outer folds):
+    depth    rate    trees    GroupCount    Percent
+    _____    ____    _____    __________    _______
+
+      1      0.01     100         11          22   
+      1      0.01      25          8          16   
+      2      0.01     100          7          14   
+      3      0.01      25          4           8   
+      3      0.01     100          4           8   
+      1       0.1      25          3           6   
+      1       0.1     100          3           6   
+      2      0.01      25          3           6   
+      1       0.1     300          1           2   
+      2       0.1      25          1           2   
+      2       0.1     100          1           2   
+      3      0.01     300          1           2   
+      3       0.1      25          1           2   
+      3       0.1     100          1           2   
+      3       0.1     300          1           2   
+
+
+Settings chosen by the inner loop, B_full_weighted (out of 50 outer folds):
+    depth    rate    trees    GroupCount    Percent
+    _____    ____    _____    __________    _______
+
+      1      0.01     100         18          36   
+      1      0.01      25          7          14   
+      1      0.01     300          5          10   
+      1       0.1     300          5          10   
+      2      0.01      25          4           8   
+      3      0.01      25          4           8   
+      1       0.1      25          2           4   
+      3       0.1     300          2           4   
+      2      0.01     100          1           2   
+      2       0.1      25          1           2   
+      3      0.01     100          1           2   
+
