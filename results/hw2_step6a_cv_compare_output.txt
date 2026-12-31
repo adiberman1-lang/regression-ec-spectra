@@ -1,0 +1,53 @@
+Full population: 5134 rows, 32 burnt, 5102 unburnt
+Unburnt rows: 25 from burnt points (same place, other year) + 71 random
+Balanced dataset: 128 rows (32 burnt, 96 unburnt)
+Train: 90 rows (22 burnt, 68 unburnt)
+Test:  38 rows (10 burnt, 28 unburnt)
+Points in both train and test: 0
+Missing values per predictor (balanced dataset):
+    pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+    ______    ________    ___________    ___________    ______________    __________    ___________
+
+      0          0             0              0               21              0              0     
+
+Median of each predictor (row 1 = unburnt, row 2 = burnt):
+               pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+               ______    ________    ___________    ___________    ______________    __________    ___________
+
+    unburnt     5.49       4.85        11.655          32.15             1              2.3           92.3    
+    burnt      5.025        4.4         7.085          48.15             1              2.6           70.7    
+
+Repeat  1/10: AUC  Ada 0.583 | Logit 0.646 | XGB 0.621 | Tree 0.602
+Repeat  2/10: AUC  Ada 0.562 | Logit 0.550 | XGB 0.506 | Tree 0.539
+Repeat  3/10: AUC  Ada 0.482 | Logit 0.467 | XGB 0.455 | Tree 0.496
+Repeat  4/10: AUC  Ada 0.540 | Logit 0.506 | XGB 0.514 | Tree 0.477
+Repeat  5/10: AUC  Ada 0.569 | Logit 0.540 | XGB 0.552 | Tree 0.635
+Repeat  6/10: AUC  Ada 0.521 | Logit 0.537 | XGB 0.511 | Tree 0.521
+Repeat  7/10: AUC  Ada 0.507 | Logit 0.538 | XGB 0.551 | Tree 0.547
+Repeat  8/10: AUC  Ada 0.461 | Logit 0.453 | XGB 0.509 | Tree 0.491
+Repeat  9/10: AUC  Ada 0.479 | Logit 0.465 | XGB 0.525 | Tree 0.562
+Repeat 10/10: AUC  Ada 0.559 | Logit 0.563 | XGB 0.561 | Tree 0.452
+
+--- Repeated grouped 5-fold CV (10 repeats, 128 rows each, unburnt re-drawn every repeat) ---
+        Method        AUC_mean     AUC_sd     AUC_min    AUC_max    BalAcc_mean    BalAcc_sd
+    ______________    ________    ________    _______    _______    ___________    _________
+
+    {'AdaBoostM1'}    0.52599     0.042795    0.46061    0.58268       0.5224      0.020985 
+    {'LogitBoost'}    0.52664      0.05772     0.4528    0.64648      0.52656      0.025332 
+    {'XGBoost'   }     0.5305     0.044231    0.45492    0.62142      0.51042      0.031153 
+    {'SingleTree'}    0.53232     0.057045    0.45199    0.63542      0.53281      0.041525 
+
+Mean feature importance across all folds (rows = methods, each row sums to 1):
+                  pH_H2O    pH_CaCl2    EC_mS_per_m    OC_g_per_kg    CaCO3_g_per_kg    N_g_per_kg    K_mg_per_kg
+                  ______    ________    ___________    ___________    ______________    __________    ___________
+
+    AdaBoostM1    0.169      0.134         0.154           0.18           0.069           0.147          0.148   
+    LogitBoost    0.147      0.111         0.137          0.167           0.167           0.132          0.139   
+    XGBoost       0.154      0.155         0.159          0.143           0.127           0.119          0.143   
+    SingleTree    0.153      0.121         0.202          0.148           0.118            0.07          0.189   
+
+Single shallow tree (trained on the 128 rows of part 1):
+
+Decision tree for classification
+1  class = 0
+
